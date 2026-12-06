@@ -4,3 +4,30 @@ __pycache__/
 .env
 .pytest_cache/
 chroma_db/
+
+# Environment and secrets
+.venv/
+.env
+**/.env
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+
+# Databases and runtime storage
+*.db
+*.sqlite
+*.sqlite3
+chroma_db/
+data/chroma_db/
+
+# Uploads and local test documents
+**/uploads/*
+!**/uploads/.gitkeep
+test_document.txt
+DEV-ECHO ARCHITECTURE KNOWLEDGE.txt
+DEV-ECHO_SAMPLE_*.txt
+
+# Build and cache files
+dist/
+build/

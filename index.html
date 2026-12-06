@@ -1,0 +1,1446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project ECHO - AI Assistant</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    color: #492078;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    background: #f5efff;
+    border-right: 1px solid #e3d3ff;
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    text-align: center;
+    padding: 12px 0 35px;
+}
+
+.logo-icon {
+    font-size: 43px;
+    color: #8538db;
+}
+
+.logo h2 {
+    font-size: 27px;
+    color: #7028c7;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.logo p {
+    font-size: 10px;
+    color: #9275b6;
+    margin-top: 6px;
+}
+
+.section-title {
+    font-size: 11px;
+    color: #997cb9;
+    margin: 18px 10px 12px;
+    letter-spacing: 1.5px;
+}
+
+.nav-link {
+    padding: 13px;
+    margin-bottom: 7px;
+    border-radius: 12px;
+    color: #61318e;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(90deg, #853cff, #6728c5);
+    color: white;
+    box-shadow: 0 5px 15px #853cff33;
+}
+
+.recent-chat {
+    padding: 12px;
+    font-size: 13px;
+    color: #75578f;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.recent-chat:hover {
+    background: #e9dcff;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px;
+    background: #eadfff;
+    border-radius: 13px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    width: min(550px, 75%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #faf7ff;
+    border: 1px solid #dccaff;
+    padding: 13px 18px;
+    border-radius: 30px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #492078;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #a18ab9;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #853cff;
+    color: white;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: #faf7ff;
+    border: 1px solid #e0d0ff;
+    border-radius: 15px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #9d67e522;
+}
+
+.stat-icon {
+    font-size: 28px;
+}
+
+.stat-card h2 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: #9075ad;
+}
+
+/* WORKSPACE */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 20px;
+    min-height: 570px;
+}
+
+/* ROBOT PANEL */
+
+.robot-panel {
+    background: radial-gradient(circle, #eee2ff, #ffffff 75%);
+    border: 1px solid #d9c3ff;
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.robot-greeting {
+    background: white;
+    color: #6424aa;
+    border: 1px solid #c9a5ff;
+    padding: 13px 16px;
+    border-radius: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    box-shadow: 0 5px 20px #9d67e522;
+    margin-bottom: 25px;
+    z-index: 2;
+}
+
+/* ROBOT DESIGN */
+
+.robot-stage {
+    width: 100%;
+    height: 310px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.robot-glow {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: #b99aff;
+    filter: blur(65px);
+    opacity: .4;
+}
+
+.robot {
+    position: relative;
+    width: 190px;
+    height: 275px;
+    animation: robotFloat 3s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes robotFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.antenna {
+    width: 5px;
+    height: 27px;
+    background: #8b5be8;
+    position: absolute;
+    top: 0;
+    left: 93px;
+}
+
+.antenna span {
+    position: absolute;
+    top: -8px;
+    left: -5px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #a879ff;
+    box-shadow: 0 0 15px #8b5be8;
+}
+
+.robot-head {
+    width: 160px;
+    height: 125px;
+    position: absolute;
+    top: 25px;
+    left: 15px;
+    border-radius: 48px;
+    background: linear-gradient(145deg,#fff,#e7ddff);
+    border: 3px solid #a77aff;
+    box-shadow: 0 10px 25px #8d58dd44,
+                inset 0 -8px 15px #d1baff;
+}
+
+.ear {
+    position: absolute;
+    top: 42px;
+    width: 17px;
+    height: 42px;
+    border-radius: 9px;
+    background: linear-gradient(#bd9aff,#7540c8);
+}
+
+.left { left: -17px; }
+.right { right: -17px; }
+
+.robot-face {
+    position: absolute;
+    width: 120px;
+    height: 75px;
+    top: 22px;
+    left: 17px;
+    border-radius: 28px;
+    background: linear-gradient(135deg,#241345,#382064);
+    border: 2px solid #9c78ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.robot-eye {
+    width: 13px;
+    height: 21px;
+    border-radius: 50%;
+    background: #79edff;
+    box-shadow: 0 0 15px #55eaff;
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+    0%,45%,49%,100% { transform: scaleY(1); }
+    47% { transform: scaleY(.1); }
+}
+
+.robot-smile {
+    position: absolute;
+    bottom: 10px;
+    width: 25px;
+    height: 9px;
+    border-bottom: 2px solid #83edff;
+    border-radius: 50%;
+}
+
+.robot.talking .robot-smile {
+    height: 15px;
+    border: 2px solid #83edff;
+    background: #83edff;
+    animation: mouthMove .2s infinite alternate;
+}
+
+@keyframes mouthMove {
+    from { transform: scaleY(.5); }
+    to { transform: scaleY(1); }
+}
+
+.neck {
+    position: absolute;
+    top: 146px;
+    left: 81px;
+    width: 28px;
+    height: 17px;
+    background: #a88ae7;
+}
+
+.robot-body {
+    position: absolute;
+    top: 158px;
+    left: 35px;
+    width: 120px;
+    height: 95px;
+    border-radius: 38px 38px 25px 25px;
+    background: linear-gradient(145deg,#fff,#d9caff);
+    border: 3px solid #a77aff;
+    box-shadow: inset 0 -8px 15px #c1a4ff,
+                0 8px 20px #8d58dd44;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding-top: 17px;
+}
+
+.chest-light {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(135deg,#9c65f5,#6030bd);
+    box-shadow: 0 0 18px #9c65f5;
+}
+
+.chest-line {
+    margin-top: 10px;
+    width: 45px;
+    height: 4px;
+    border-radius: 5px;
+    background: #a77aff;
+}
+
+.arm {
+    position: absolute;
+    top: 173px;
+    width: 25px;
+    height: 70px;
+    border-radius: 20px;
+    background: linear-gradient(#eee5ff,#a98ae7);
+    border: 2px solid #9d76e9;
+}
+
+.left-arm {
+    left: 14px;
+    transform: rotate(12deg);
+}
+
+.right-arm {
+    right: 14px;
+    transform: rotate(-12deg);
+}
+
+.leg {
+    position: absolute;
+    top: 244px;
+    width: 30px;
+    height: 28px;
+    border-radius: 10px;
+    background: #9c7bdd;
+}
+
+.left-leg { left: 52px; }
+.right-leg { right: 52px; }
+
+.robot-base {
+    width: 210px;
+    height: 18px;
+    margin: 5px auto;
+    border-radius: 50%;
+    border: 3px solid #9563e9;
+    box-shadow: 0 0 18px #9563e9;
+}
+
+.robot-status {
+    font-size: 13px;
+    color: #7846ae;
+    margin: 17px 0;
+}
+
+.mic-button {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #a46bff, #6728c5);
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #9563e988;
+    transition: .3s;
+}
+
+.mic-button:hover {
+    transform: scale(1.08);
+}
+
+.mic-button.listening {
+    background: #df4385;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.12); }
+}
+
+.robot-hint {
+    font-size: 12px;
+    color: #997bb6;
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+/* CHAT PANEL */
+
+.chat-panel {
+    border: 1px solid #dfceff;
+    border-radius: 22px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 17px 20px;
+    border-bottom: 1px solid #eee5ff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-icon {
+    width: 42px;
+    height: 42px;
+    background: #eee4ff;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.chat-header h3 {
+    font-size: 16px;
+}
+
+.chat-header p {
+    font-size: 11px;
+    color: #8c70a9;
+    margin-top: 4px;
+}
+
+.chat-content {
+    flex: 1;
+    padding: 22px;
+    overflow-y: auto;
+    min-height: 300px;
+}
+
+.welcome {
+    text-align: center;
+    padding: 35px 10px 20px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    color: #7028c7;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #9278aa;
+    font-size: 13px;
+}
+
+.suggestions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.suggestion {
+    border: 1px solid #dfceff;
+    background: #faf7ff;
+    padding: 16px;
+    border-radius: 13px;
+    cursor: pointer;
+    text-align: left;
+    color: #63328e;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.suggestion:hover {
+    background: #eee3ff;
+    border-color: #a879ed;
+    transform: translateY(-3px);
+}
+
+.message {
+    padding: 13px 16px;
+    border-radius: 15px;
+    margin: 12px 0;
+    max-width: 85%;
+    line-height: 1.6;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.user-message {
+    background: #eee4ff;
+    color: #4e247e;
+    margin-left: auto;
+}
+
+.bot-message {
+    background: #f7f3ff;
+    color: #512b82;
+    border: 1px solid #e4d7ff;
+}
+
+/* CHAT INPUT */
+
+.chat-input-area {
+    padding: 17px;
+    border-top: 1px solid #eee5ff;
+}
+
+.chat-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #faf7ff;
+    border: 1px solid #d9c6ff;
+    padding: 9px 12px;
+    border-radius: 15px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #492078;
+    padding: 9px 3px;
+    font-size: 14px;
+}
+
+.chat-input input::placeholder {
+    color: #a18ab9;
+}
+
+.send-button {
+    background: linear-gradient(135deg, #a46bff, #6728c5);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    padding: 11px 17px;
+    cursor: pointer;
+}
+
+.chat-note {
+    text-align: center;
+    color: #a18ab9;
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .robot-panel {
+        min-height: 520px;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 15px 6px;
+    }
+
+    .logo h2 {
+        font-size: 11px;
+    }
+
+    .logo p,
+    .section-title,
+    .nav-text,
+    .recent-chat,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .logo-icon {
+        font-size: 25px;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .main {
+        padding: 12px;
+    }
+
+    .profile span {
+        display: none;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 11px;
+    }
+
+    .stat-card h2 {
+        font-size: 18px;
+    }
+
+    .stat-card p {
+        font-size: 10px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-content {
+        padding: 13px;
+    }
+}
+/* DASHBOARD UI */
+.dashboard-section {
+    margin-top: 28px;
+    text-align: left;
+}
+
+.dashboard-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.dashboard-brand {
+    font-size: 13px;
+    font-weight: 600;
+    color: #7028c7;
+    background: #f5efff;
+    border: 1px solid #e3d3ff;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+.dash-state-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.state-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #e3d3ff;
+    background: #ffffff;
+    color: #61318e;
+    cursor: pointer;
+}
+
+.state-pill.active {
+    background: linear-gradient(90deg, #853cff, #6728c5);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #f5efff;
+    border: 1px solid #e3d3ff;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #75578f;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: #492078;
+}
+
+.stat-sub {
+    font-size: 11px;
+    color: #8538db;
+    margin-top: 4px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.dash-card {
+    background: #ffffff;
+    border: 1px solid #e3d3ff;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.dash-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #492078;
+    margin-bottom: 12px;
+}
+
+.activity-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.activity-item {
+    font-size: 12px;
+    color: #61318e;
+    padding: 8px 10px;
+    background: #faf7ff;
+    border-radius: 10px;
+    border: 1px solid #efe4ff;
+}
+
+.activity-item strong {
+    color: #492078;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.shortcut-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.shortcut-btn {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e3d3ff;
+    background: #f5efff;
+    color: #492078;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.shortcut-btn:hover {
+    background: linear-gradient(90deg, #853cff, #6728c5);
+    color: #ffffff;
+}
+
+.dash-state-box {
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px dashed #d3b8ff;
+    background: #faf7ff;
+    text-align: center;
+    color: #61318e;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">✧</div>
+        <h2>ECHO</h2>
+        <p>AI ORGANIZATIONAL MEMORY</p>
+    </div>
+
+    <div class="section-title">MENU</div>
+
+    <div class="nav-link active">🏠 <span class="nav-text">Home</span></div>
+    <div class="nav-link">📁 <span class="nav-text">Knowledge Vault</span></div>
+    <div class="nav-link">💬 <span class="nav-text">Chat with Echo</span></div>
+    <div class="nav-link">🧠 <span class="nav-text">Knowledge Graph</span></div>
+    <div class="nav-link">📅 <span class="nav-text">Decision Timeline</span></div>
+    <div class="nav-link">⚙️ <span class="nav-text">Settings</span></div>
+
+    <div class="section-title">RECENT CHATS</div>
+
+    <div class="recent-chat" onclick="useQuestion('Summarize our project meetings')">💬 Project meetings</div>
+    <div class="recent-chat" onclick="useQuestion('Find previous technical decisions')">💬 Technical decisions</div>
+    <div class="recent-chat" onclick="useQuestion('Explain our project requirements')">💬 Project requirements</div>
+
+    <div class="sidebar-bottom">
+        ✨ ECHO AI ASSISTANT<br>
+        Your organization's knowledge, always within reach.
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div class="search-box">
+            🔍
+            <input id="knowledgeSearch" type="text"
+            placeholder="Search your organizational knowledge...">
+        </div>
+
+        <div class="profile">
+            <span>Welcome!</span>
+            <div class="avatar">U</div>
+        </div>
+
+    </header>
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div><h2>128</h2><p>Knowledge Files</p></div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🧠</div>
+            <div><h2>856</h2><p>Memory Units</p></div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">💬</div>
+            <div><h2>342</h2><p>AI Conversations</p></div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✨</div>
+            <div><h2>24/7</h2><p>AI Availability</p></div>
+        </div>
+
+    </section>
+
+    <!-- ROBOT AND CHAT -->
+
+    <section class="workspace">
+
+        <div class="robot-panel">
+
+            <div class="robot-greeting" id="robotGreeting">
+                Hello! 👋<br>
+                I'm Echo, your AI assistant.<br>
+                How can I help you today?
+            </div>
+
+            <div class="robot-stage">
+
+                <div class="robot-glow"></div>
+
+                <div class="robot" id="robot">
+
+                    <div class="antenna">
+                        <span></span>
+                    </div>
+
+                    <div class="robot-head">
+
+                        <div class="ear left"></div>
+                        <div class="ear right"></div>
+
+                        <div class="robot-face">
+                            <div class="robot-eye"></div>
+                            <div class="robot-eye"></div>
+                            <div class="robot-smile"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="neck"></div>
+
+                    <div class="robot-body">
+                        <div class="chest-light">E</div>
+                        <div class="chest-line"></div>
+                    </div>
+
+                    <div class="arm left-arm"></div>
+                    <div class="arm right-arm"></div>
+
+                    <div class="leg left-leg"></div>
+                    <div class="leg right-leg"></div>
+
+                </div>
+
+            </div>
+
+            <div class="robot-base"></div>
+
+            <div class="robot-status" id="robotStatus">
+                ● Online and ready
+            </div>
+
+            <button class="mic-button" id="micButton"
+            onclick="startListening()">🎤</button>
+
+            <div class="robot-hint">
+                Tap the microphone to speak.<br>
+                Echo will listen and reply aloud.
+            </div>
+
+        </div>
+
+        <!-- CHAT PANEL -->
+
+        <div class="chat-panel">
+
+            <div class="chat-header">
+                <div class="chat-icon">✧</div>
+                <div>
+                    <h3>Chat with ECHO</h3>
+                    <p>● Your AI knowledge assistant</p>
+                </div>
+            </div>
+
+            <div class="chat-content" id="chatContent">
+
+                <div class="welcome" id="welcome">
+
+                    <h2>How can I help you today?</h2>
+
+                    <p>Ask anything about your organization's knowledge.</p>
+
+                    <div class="suggestions">
+
+                        <button class="suggestion"
+                        onclick="useQuestion('Summarize our project documents')">
+                            📄<br><br>
+                            Summarize project documents
+                        </button>
+
+                        <button class="suggestion"
+                        onclick="useQuestion('Find important meeting decisions')">
+                            📅<br><br>
+                            Find meeting decisions
+                        </button>
+
+                        <button class="suggestion"
+                        onclick="useQuestion('Explain our project history')">
+                            🧠<br><br>
+                            Explore project history
+                        </button>
+
+                        <button class="suggestion"
+                        onclick="useQuestion('Find information about a previous problem')">
+                            🔍<br><br>
+                            Search previous knowledge
+                        </button>
+
+                    </div>
+
+                    <div class="dashboard-section" id="dashboardSection">
+                        <div class="dashboard-top">
+                            <span class="dashboard-brand">DEV-ECHO Engineering Memory Dashboard</span>
+                            <div class="dash-state-bar">
+                                <button class="state-pill active" onclick="setDashboardState('ready', this)">Ready</button>
+                                <button class="state-pill" onclick="setDashboardState('loading', this)">Loading</button>
+                                <button class="state-pill" onclick="setDashboardState('empty', this)">Empty</button>
+                                <button class="state-pill" onclick="setDashboardState('error', this)">Error</button>
+                            </div>
+                        </div>
+
+                        <div id="dashboardContent">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-label">Total Documents</div>
+                                    <div class="stat-value">24</div>
+                                    <div class="stat-sub">+3 this week</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Knowledge Units</div>
+                                    <div class="stat-value">148</div>
+                                    <div class="stat-sub">Indexed in ChromaDB</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Engineering Decisions</div>
+                                    <div class="stat-value">19</div>
+                                    <div class="stat-sub">ADRs &amp; trade-offs</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Compatibility Records</div>
+                                    <div class="stat-value">32</div>
+                                    <div class="stat-sub">Stack constraints</div>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-grid">
+                                <div class="dash-card">
+                                    <h3>Recent Knowledge Activity</h3>
+                                    <ul class="activity-list">
+                                        <li class="activity-item">
+                                            <strong>backend_compatibility.md</strong>
+                                            Indexed 6 compatibility constraints (FastAPI 0.115.0 + Pydantic v2)
+                                        </li>
+                                        <li class="activity-item">
+                                            <strong>login_security_fix.md</strong>
+                                            Added solution: Parameterized queries for SQL injection
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="dash-card">
+                                    <h3>Recent Engineering Decisions</h3>
+                                    <ul class="activity-list">
+                                        <li class="activity-item">
+                                            <strong>ADR-001: Select PostgreSQL</strong>
+                                            Chosen for ACID compliance &amp; JSONB support
+                                        </li>
+                                        <li class="activity-item">
+                                            <strong>ADR-004: Local ChromaDB Vector Store</strong>
+                                            384-dim all-MiniLM-L6-v2 embeddings
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="dash-card">
+                                    <h3>Knowledge Intelligence Overview</h3>
+                                    <ul class="activity-list">
+                                        <li class="activity-item">
+                                            <strong>2 Active Conflicts</strong>
+                                            Deployment Policy (Friday vs. No-Friday)
+                                        </li>
+                                        <li class="activity-item">
+                                            <strong>3 Freshness Alerts &amp; 1 Gap</strong>
+                                            Review aging architecture docs (&gt;90 days)
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="dash-card">
+                                <h3>Quick Access</h3>
+                                <div class="shortcut-grid">
+                                    <button class="shortcut-btn" onclick="navigateShortcut('Knowledge Vault')">📁 Knowledge Vault</button>
+                                    <button class="shortcut-btn" onclick="navigateShortcut('Chat with Echo')">💬 Chat with ECHO</button>
+                                    <button class="shortcut-btn" onclick="navigateShortcut('Knowledge Graph')">🧠 Knowledge Graph</button>
+                                    <button class="shortcut-btn" onclick="navigateShortcut('Decision Timeline')">📅 Decision Memory</button>
+                                    <button class="shortcut-btn" onclick="useQuestion('Are FastAPI and Pydantic v2 compatible?')">🧩 Compatibility Intelligence</button>
+                                    <button class="shortcut-btn" onclick="useQuestion('Show active knowledge conflicts and gaps')">⚡ Intelligence Center</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="dashboardStateBox" class="dash-state-box" style="display: none;"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="chat-input-area">
+
+                <div class="chat-input">
+
+                    <input type="text" id="userInput"
+                    placeholder="Message Echo...">
+
+                    <button class="send-button"
+                    onclick="sendMessage()">Send ➤</button>
+
+                </div>
+
+                <div class="chat-note">
+                    ECHO AI can make mistakes. Verify important information.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</div>
+
+<script>
+
+/* ROBOT SPEAKING */
+
+function speak(text) {
+
+    if (!('speechSynthesis' in window)) {
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = 'en-IN';
+    speech.rate = 1;
+    speech.pitch = 1;
+
+    let robot = document.getElementById('robot');
+
+    speech.onstart = function() {
+        robot.classList.add('talking');
+    };
+
+    speech.onend = function() {
+        robot.classList.remove('talking');
+    };
+
+    speech.onerror = function() {
+        robot.classList.remove('talking');
+    };
+
+    window.speechSynthesis.speak(speech);
+}
+
+/* ADD CHAT MESSAGE */
+
+function addMessage(text, type) {
+
+    let chat = document.getElementById('chatContent');
+    let welcome = document.getElementById('welcome');
+
+    if (welcome) {
+        welcome.remove();
+    }
+
+    let message = document.createElement('div');
+
+    message.className = 'message ' +
+        (type === 'user' ? 'user-message' : 'bot-message');
+
+    message.textContent = text;
+
+    chat.appendChild(message);
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+/* SEND MESSAGE */
+
+function sendMessage() {
+
+    let input = document.getElementById('userInput');
+    let question = input.value.trim();
+
+    if (question === '') return;
+
+    addMessage(question, 'user');
+
+    input.value = '';
+
+    let answer =
+        "Thanks for your question! I'm ready to search your organization's knowledge. Connect the Flask AI backend to receive answers from your uploaded documents.";
+
+    document.getElementById('robotStatus').textContent =
+        '● Thinking...';
+
+    setTimeout(function() {
+
+        addMessage(answer, 'bot');
+
+        document.getElementById('robotGreeting').innerHTML =
+            "I received your question!<br>Let's explore your knowledge.";
+
+        document.getElementById('robotStatus').textContent =
+            '● Online and ready';
+
+        speak(answer);
+
+    }, 600);
+}
+
+/* ENTER KEY */
+
+document.getElementById('userInput').addEventListener(
+    'keydown',
+    function(event) {
+        if (event.key === 'Enter') {
+            sendMessage();
+        }
+    }
+);
+
+/* SUGGESTION QUESTIONS */
+
+function useQuestion(question) {
+    document.getElementById('userInput').value = question;
+    sendMessage();
+}
+
+/* VOICE INPUT */
+
+function startListening() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert('Voice recognition is not supported. Please use Google Chrome.');
+        return;
+    }
+
+    let recognition = new SpeechRecognition();
+
+    recognition.lang = 'en-IN';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    let button = document.getElementById('micButton');
+    let status = document.getElementById('robotStatus');
+
+    recognition.onstart = function() {
+
+        button.classList.add('listening');
+        button.textContent = '🔴';
+        status.textContent = '● Listening to your voice...';
+
+    };
+
+    recognition.onresult = function(event) {
+
+        let transcript = event.results[0][0].transcript;
+
+        document.getElementById('userInput').value = transcript;
+
+        status.textContent = '● I heard you!';
+
+        sendMessage();
+
+    };
+
+    recognition.onerror = function() {
+        status.textContent = '● Voice input unavailable. Try again.';
+    };
+
+    recognition.onend = function() {
+
+        button.classList.remove('listening');
+        button.textContent = '🎤';
+
+        if (status.textContent.includes('Listening')) {
+            status.textContent = '● Online and ready';
+        }
+
+    };
+
+    recognition.start();
+}
+
+/* SEARCH KNOWLEDGE DEMO */
+
+document.getElementById('knowledgeSearch').addEventListener(
+    'keydown',
+    function(event) {
+
+        if (event.key === 'Enter') {
+
+            let question = this.value.trim();
+
+            if (question !== '') {
+                document.getElementById('userInput').value = question;
+                sendMessage();
+                this.value = '';
+            }
+
+        }
+
+    }
+);
+
+</script>
+
+<script>
+function setDashboardState(state, btn) {
+    document.querySelectorAll('.state-pill').forEach(function(p) {
+        p.classList.remove('active');
+    });
+    if (btn) btn.classList.add('active');
+
+    var content = document.getElementById('dashboardContent');
+    var stateBox = document.getElementById('dashboardStateBox');
+    if (!content || !stateBox) return;
+
+    if (state === 'ready') {
+        content.style.display = 'block';
+        stateBox.style.display = 'none';
+    } else if (state === 'loading') {
+        content.style.display = 'none';
+        stateBox.style.display = 'block';
+        stateBox.innerHTML = '⏳ Loading DEV-ECHO engineering memory metrics...';
+    } else if (state === 'empty') {
+        content.style.display = 'none';
+        stateBox.style.display = 'block';
+        stateBox.innerHTML = '📭 No documents indexed yet. Upload engineering docs in Knowledge Vault to get started.';
+    } else if (state === 'error') {
+        content.style.display = 'none';
+        stateBox.style.display = 'block';
+        stateBox.innerHTML = '⚠️ Unable to load dashboard metrics. Please check your connection and try again.';
+    }
+}
+
+function navigateShortcut(navLabel) {
+    document.querySelectorAll('.nav-link').forEach(function(link) {
+        if (link.textContent.indexOf(navLabel) !== -1) {
+            link.click();
+        }
+    });
+}
+</script>
+</body>
+</html>
